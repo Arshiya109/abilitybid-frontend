@@ -1,0 +1,19 @@
+# Optional: deploy backend on Render via Blueprint
+# Dashboard → New → Blueprint → connect this repo
+services:
+  - type: web
+    name: abilitybid-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
